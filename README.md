@@ -13,7 +13,7 @@ Link 的简洁个人博客，基于 Astro，发布于 https://drchennnn.github.i
 
 ## 添加小玩意
 
-每件作品由一份 Markdown 元数据、一个独立 HTML 演示和一张封面组成。作品文件名就是详情页地址中的 slug，只使用小写英文字母、数字和连字符，例如 `pelican-lunar-trike-2026-11-14.md` 对应 `/play/pelican-lunar-trike-2026-11-14/`。
+每件作品由一份 Markdown 元数据、一个独立 HTML 演示和一张封面组成。作品文件名就是详情页地址中的 slug，只使用小写英文字母、数字和连字符，例如 `pelican-ride.md` 对应 `/play/pelican-ride/`。
 
 作品元数据保存在 `src/content/toys/`：
 
@@ -23,8 +23,8 @@ title: "作品标题"
 date: 2026-10-15
 description: "一句话介绍这个小玩意，可留空。"
 draft: false
-cover: /images/toys/pelican-lunar-trike-2026-11-14.svg
-demo: /toys/pelican-lunar-trike-2026-11-14/index.html
+cover: /images/toys/pelican-ride.svg
+demo: /toys/pelican-ride/index.html
 tags:
   - SVG
   - 动画
@@ -41,7 +41,7 @@ tags:
 
 在线后台可以新建和编辑作品的标题、日期、摘要、封面、演示地址、标签、正文与草稿状态。HTML 演示不通过 CMS 上传或编辑，仍需在本地或 GitHub 中放入 `public/toys/<slug>/` 后提交。删除作品元数据不会自动删除 HTML 演示与封面资源。
 
-鹈鹕动画已接入页脚“暂停动效”和系统“减少动态效果”设置。以后新增动画可参照 `public/toys/pelican-lunar-trike-2026-11-14/index.html`：只接受来自 `parent` 的 `journal:motion` 消息，用 `paused` 布尔值控制播放；向父页发送 `toy:ready`，并用 `toy:resize` 的 `height` 字段报告内容高度，让详情页自动适配。未接入消息协议的独立 HTML 仍可嵌入，但需自行处理暂停与高度。
+鹈鹕动画已接入页脚“暂停动效”和系统“减少动态效果”设置。以后新增动画可参照 `public/toys/pelican-ride/index.html`：只接受来自 `parent` 的 `journal:motion` 消息，用 `paused` 布尔值控制播放；向父页发送 `toy:ready`，并用 `toy:resize` 的 `height` 字段报告内容高度，让详情页自动适配。未接入消息协议的独立 HTML 仍可嵌入，但需自行处理暂停与高度。
 
 作品演示使用仅允许脚本的 iframe 沙箱。`draft: true` 隐藏作品列表、详情与搜索，不会隐藏 `public/` 下的 HTML 或封面。
 
