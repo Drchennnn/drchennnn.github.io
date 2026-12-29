@@ -1,0 +1,109 @@
+---
+import schema from './plates.json';
+import outtakes from './outtakes.json';
+import './album.css';
+interface Props { images: { image: string; caption: string; alt: string }[] }
+const { images } = Astro.props;
+const pad = (n:number) => String(n).padStart(2,'0');
+const all = [...images,...outtakes];
+const plates = schema.map(m => {
+  const file = '/images/six-borrowed-days/' + pad(m.i) + '.webp';
+  const data = all.find(im=>im.image===file);
+  if (!data) throw new Error('借住六日缺少图版 '+m.i);
+  return {...m,...data,small:file.slice(0,-5)+'-s.webp'};
+});
+const page = (n:number) => plates[n-1];
+const cover = page(25);
+const chapters = [
+  ['借住台北','Taipei','在台北借住五晚。这六天，就从一面留言墙开始记吧。',[[1],[2,3],[4,5]]],
+  ['展柜内外','Behind glass','灯光照着展品，玻璃里还站着另一群人。',[[6,7],[8],[9,10],[11,12],[13]]],
+  ['相向','Face to face','天色暗得很快，从广场到高处，灯一盏盏亮起来。',[[14],[15,16]]],
+  ['车窗横移','From the train','十二月二十四日，从台北坐火车去花莲。我一直看着窗外。',[[17],[18],[19],[20],[21]]],
+  ['潮线','At the water’s edge','在车上看了很久的海，终于走到了脚边。',[[22],[23,24],[25],[26],[27,28]]],
+  ['回到城里','Back in town','又看见那座塔了。这一次，隔着一场雨。',[[29,30],[31,32],[33]]],
+  ['书外','Variations','有几张换过颜色，也有些只差了几秒。放在一起，看看目光会在哪儿多停一会儿。',[[34,35],[36],[37,38],[39,40],[41,42],[43,44],[45,46],[47,48],[49]]],
+  ['拾遗','Outtakes','再回一趟展厅，再坐一趟火车。临走前，沿着海岸多走几步。',[[50,51],[52,53],[54],[55],[56,57],[58,59],[60,61],[62,63],[64],[65,66],[67]]]
+] as const;
+const order=chapters.flatMap(ch=>ch[3].flatMap(row=>[...row]));
+if(new Set(order).size!==plates.length || order.length!==plates.length) throw new Error('图版与章节不一致');
+const chapterId=(c:number)=>c===6?'outtakes':c===7?'found':'part-'+(c+1);
+const metadata=(p:typeof cover)=>[p.place,p.tag,p.note].filter(Boolean).join(' · ');
+---
+<six-days id="six-days" class="six">
+  <div class="six-tools">
+    <a href="/photos/" class="six-back">←　光影片段</a>
+    <div class="six-tools-end">
+      <a href="#outtakes" class="six-extra">正篇之外 <span>{plates.length-33}</span></a>
+      <button type="button" data-index aria-haspopup="dialog">
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true"><path d="M1 1h5v5H1zM10 1h5v5h-5zM1 10h5v5H1zM10 10h5v5h-5z"/></svg>图录
+      </button>
+    </div>
+  </div>
+  <header class="six-front">
+    <div class="six-word">
+      <p class="six-date" lang="en">TAIWAN　/　21–26 DEC 2026</p>
+      <h1 aria-label="借住六日"><span aria-hidden="true">借住</span><span aria-hidden="true"><svg viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><circle cx="50" cy="13" r="7" class="six-dot"/><path d="M4 30Q9 31 17 31H79L85 23L96 31Q98 33 94 33H18Q9 33 6 34ZM34 43L46 47Q46 49 41 49Q28 77 5 90L4 89Q24 71 34 43ZM57 45Q78 57 91 75Q96 84 91 88Q88 90 84 82Q76 64 56 46Z"/></svg>日</span></h1>
+      <div class="six-sub" lang="en">Six Borrowed Days</div>
+      <p class="six-credit">安达 <b>×</b> Lumi</p>
+    </div>
+    <figure class="six-key">
+      <a href="#frame-25" aria-label="前往封面照片《向左倾斜》">
+        <img src={cover.image} srcset={cover.small+' 860w, '+cover.image+' '+cover.w+'w'} sizes="(max-width: 740px) 96vw, 55vw" width={cover.w} height={cover.h} fetchpriority="high" alt={cover.alt} />
+      </a>
+      <figcaption><span>花莲　七星潭</span><span>25　向左倾斜</span></figcaption>
+    </figure>
+  </header>
+  <div class="six-rail" role="navigation" aria-label="画册章节">
+    <div class="six-links">{chapters.map(([name],i)=><a href={'#'+chapterId(i)}><i>{i>=6?'+'+(i-5):pad(i+1)}</i>{name}</a>)}</div>
+    <button type="button" data-index aria-label="打开图录" aria-haspopup="dialog"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true"><path d="M1 1h5v5H1zM10 1h5v5h-5zM1 10h5v5H1zM10 10h5v5h-5z"/></svg></button>
+  </div>
+  {chapters.map(([name,en,lead,spreads],ci)=>
+    <section class="six-chapter" id={chapterId(ci)} aria-labelledby={'heading-'+ci}>
+      <div class="six-heading">
+        <div class="six-heading-name"><span>{ci>=6?'+'+(ci-5):pad(ci+1)}</span><div><small lang="en">{en}</small><h2 id={'heading-'+ci}>{name}</h2></div></div>
+        <p>{lead}</p>
+      </div>
+      {spreads.map(ids=>
+        <div class:list={['six-spread',{'is-pair':ids.length===2}]} style={'--split:'+ids.map(n=>Math.pow(page(n).w/page(n).h,.78).toFixed(3)+'fr').join(' ')}>
+          {ids.map(n=>{
+            const p=page(n);
+            return <figure id={'frame-'+n} data-plate={n} data-twin={p.pair} data-part={name} class:list={{'is-tall':p.h>p.w}}>
+              <a class="six-image" href={p.image} aria-label={'放大《'+p.name+'》'} data-astro-reload>
+                <img src={p.image} alt={p.alt} loading="lazy" decoding="async" width={p.w} height={p.h}
+                  srcset={p.small+' '+Math.min(n===1?640:860,p.w)+'w, '+p.image+' '+p.w+'w'} sizes={ids.length===1?'(max-width: 740px) 96vw, 83vw':'(max-width: 740px) 96vw, 42vw'}/>
+                <span aria-hidden="true">＋</span>
+              </a>
+              <figcaption>
+                <div class="six-line"><i>{ci>=6?'+'+pad(n-33):pad(n)}</i><h3>{p.name}</h3><small>{metadata(p)}</small></div>
+                <p>{p.caption}</p>
+                {p.pair && <a class="six-sibling" href={'#frame-'+p.pair} data-variant>看另一版　↗</a>}
+              </figcaption>
+            </figure>
+          })}
+        </div>)}
+    </section>)}
+  <section class="six-end" aria-label="封底">
+    <img loading="lazy" width={page(23).w} height={page(23).h} src={page(23).small} alt="静水，黑白海平线"/>
+    <p lang="zh-Hant">多雲，局部有海。</p>
+    <svg width="34" height="31" viewBox="0 0 34 31" aria-hidden="true"><circle cx="17" cy="5" r="4" class="six-dot"/><path d="M7 13H27M5 16H29M3 19H31M3 22H31M5 25H29M7 28H27" stroke="currentColor" /></svg>
+    <p class="six-colophon">摄影　安达　 ／　 选片与编排　安达 × Lumi</p>
+    <a href="#six-days">回到封面 ↑</a>
+  </section>
+  <dialog class="six-dialog" data-dialog aria-label="照片查看器">
+    <div class="six-top"><button type="button" data-grid>图录</button><span data-count aria-live="polite"></span><button type="button" data-close aria-label="关闭查看器">关闭　×</button></div>
+    <div class="six-board" data-board hidden></div>
+    <div class="six-focus" data-focus>
+      <div class="six-stage">
+        <button data-prev type="button" aria-label="上一张">‹</button>
+        <div class="six-port" data-port><img alt="" data-full /></div>
+        <button data-next type="button" aria-label="下一张">›</button>
+      </div>
+      <div class="six-foot"><div><strong data-title></strong><small data-info></small><p data-caption></p></div>
+        <div><button type="button" data-alt>另一版</button><button type="button" data-zoom>放大</button></div>
+      </div>
+    </div>
+  </dialog>
+</six-days>
+<script>
+  import './reader.js';
+</script>
