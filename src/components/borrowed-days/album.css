@@ -1,0 +1,125 @@
+/* This photographic essay inherits the journal's palette. Keep all typography local. */
+.six{--book:"Songti SC","STSong","Noto Serif CJK SC","Songti TC",serif;--red:#dd472d;--rule:1px solid var(--line);display:block;margin:auto;max-width:1270px;color:var(--ink);font:15px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+.six :is(h1,h2,h3,figure,p,figcaption){margin:0;padding:0;color:inherit;line-height:inherit}
+.six [hidden]{display:none!important}.six button,.six a{touch-action:manipulation;color:inherit;font:inherit;cursor:pointer;text-decoration:none;border:none;background:none;padding:0}
+.six button{min-height:40px;min-width:40px}
+.six button:is(:hover,:focus-visible),.six a:is(:hover,:focus-visible){color:var(--accent)}
+.six :is(a,button):focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.six img{display:block;height:auto;max-width:100%;margin:0;box-shadow:none}
+.six-tools,.six-tools-end,.six-tools button,.six-key figcaption,.six-rail,.six-links,.six-heading,.six-heading-name,.six-line,.six-foot,.six-top{display:flex;align-items:center;justify-content:space-between}
+.six-tools{color:var(--accent);font-size:13px;padding-block:14px 9px;font-weight:600}
+.six-tools a:hover,.six-end a:hover,.six-sibling:hover{text-decoration:underline;text-underline-offset:5px}
+.six-tools-end{gap:24px}.six-tools button{gap:8px}.six-extra span{font:italic bold 15px var(--display);margin-left:4px}
+.six-front{display:grid;grid-template-columns:34fr 66fr;gap:3%;align-items:center;margin:clamp(20px,3.6vw,60px) 0 clamp(30px,4.8vw,75px)}
+.six-word{justify-self:center;padding:0 0 6%;width:fit-content;min-width:0}
+.six-date{font:700 italic clamp(11px,1vw,14px)/1.2 var(--display);letter-spacing:.09em;color:var(--accent)!important}
+.six h1{font:500 clamp(68px,7.2vw,107px)/1.04 var(--book);letter-spacing:.035em;margin:.35em 0 .18em -.035em;color:#102f45}
+.six h1>span{display:flex;align-items:center;white-space:nowrap}
+.six h1>span+span{margin:.04em 0 0 .52em}
+.six h1 svg{width:.98em;height:1em;margin-right:.055em;flex:none}
+.six-dot{fill:var(--red)}
+.six-sub{font:italic 400 clamp(21px,2.3vw,35px)/1.3 "Baskerville","Times New Roman",serif;letter-spacing:-.025em}
+.six-credit{font:500 14px/1.5 var(--book);margin-top:clamp(24px,3.5vw,54px)!important;letter-spacing:.12em}
+.six-credit b{font:400 13px Arial,sans-serif;margin:0 .35em;color:var(--red)}
+.six-key a,.six-key img{display:block;width:100%}
+.six-key figcaption{font-size:12px;color:var(--muted);margin-top:9px;letter-spacing:.06em}
+.six-rail{background:var(--paper);border-block:var(--rule);position:sticky;top:0;z-index:9;gap:12px}
+.six-links{flex:auto;min-width:0;overflow:auto;scrollbar-width:none;gap:clamp(12px,1.4vw,26px)}
+.six-links::-webkit-scrollbar{display:none}
+.six-rail button{display:grid;place-items:center;color:var(--accent);border-left:var(--rule);min-height:26px;padding-left:10px}
+.six-links a{font-size:13px;font-weight:600;padding:14px 0;white-space:nowrap;position:relative;flex:none}
+.six-links a[aria-current]{color:var(--accent);box-shadow:inset 0 -2px currentColor}
+.six-links i,.six-line i{font:900 italic 14px/1 var(--display);margin-right:7px;color:var(--accent)}
+.six-links a:nth-child(n+7) i,.six-chapter:is(#outtakes,#found) :is(.six-heading-name>span,.six-line i){color:var(--red)}
+.six-chapter{scroll-margin-top:45px;padding:clamp(66px,8vw,116px) 0 clamp(62px,7vw,100px)}
+.six-chapter+.six-chapter{border-top:var(--rule)}
+.six-heading{margin-bottom:clamp(38px,5.2vw,78px);gap:20px;align-items:flex-end}
+.six-heading-name{justify-content:flex-start;gap:clamp(16px,2vw,32px)}
+.six-heading-name>span{font:900 italic clamp(60px,6vw,88px)/.93 var(--display);letter-spacing:-.07em;color:var(--accent)}
+.six-heading small{display:block;font:700 italic 12px/1.4 var(--display);letter-spacing:.14em;color:var(--accent);text-transform:uppercase;margin:0 0 7px 2px}
+.six-heading h2{font:600 clamp(24px,2.4vw,36px)/1.15 var(--book);letter-spacing:.09em}
+.six-heading p{width:min(43%,29em);text-wrap:pretty;font:400 16px/1.9 var(--book);letter-spacing:.04em}
+.six-spread{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;justify-items:center}
+.six-spread+.six-spread{margin-top:clamp(55px,7.5vw,116px)}
+.six-spread.is-pair{grid-template-columns:var(--split);gap:clamp(18px,2.4vw,38px)}
+.six-spread figure{min-width:0;scroll-margin-top:66px;width:fit-content;max-width:100%}
+.six-image{display:block;position:relative;width:100%;cursor:zoom-in!important}
+.six-image img{width:auto;height:auto;max-height:80vh;max-height:80svh;max-width:100%}
+.is-pair .six-image img{max-height:none;width:100%}
+.six-image span{position:absolute;bottom:12px;right:12px;background:var(--paper);font:22px/34px Arial;width:34px;text-align:center;color:var(--accent);opacity:0;transition:opacity .18s}
+.six-image:is(:hover,:focus-visible) span{opacity:1}
+.six-spread figcaption{padding-top:16px;font-size:14px}
+.six-line{justify-content:flex-start;align-items:baseline;gap:8px;flex-wrap:wrap}
+.six-line i{margin-right:2px}.six-line h3{font:600 19px/1.45 var(--book);letter-spacing:.045em}
+.six-line small{color:var(--muted);margin-left:auto;font-size:12px;letter-spacing:.025em}
+.six-spread figcaption p{margin:6px 0 0;font-size:15px;letter-spacing:.025em;line-height:1.86;text-wrap:pretty}
+.six a.six-sibling{display:inline-block;font-size:12px;margin-top:7px;color:var(--accent)}
+.six-end{border-top:var(--rule);text-align:center;padding:clamp(70px,11vw,165px) 0 72px}
+.six-end img{width:min(52%,470px);margin:0 auto 38px}
+.six-end p:first-of-type{font:500 clamp(21px,2.15vw,30px)/1.6 var(--book);letter-spacing:.16em;padding-left:.45em}
+.six-end svg{margin:45px auto 12px}.six-end .six-colophon{font:400 13px/1.8 var(--book);letter-spacing:.045em}
+.six-end a{display:inline-block;margin-top:30px;color:var(--accent);font-size:13px}
+html:has(.six-dialog[open]){overflow:hidden;scrollbar-gutter:stable}
+.six-dialog{--line:#365069;--accent:#82d6ff;position:fixed;inset:0;margin:auto;padding:0 clamp(12px,3vw,65px);background:#0a1826;color:#f3f7fa;max-width:none;max-height:none;width:100%;height:100%;height:100dvh;border:none}
+.six-dialog::backdrop{background:#0a1826}
+.six-dialog[open]{display:flex;flex-direction:column}
+.six-dialog :is(button,a){font-size:14px;padding:0 9px;color:inherit}
+.six-top{flex:none;padding:8px 0;border-bottom:var(--rule)}
+.six-top span{font:italic 700 15px var(--display);color:#a6d7ff;letter-spacing:.08em}
+.six-focus{display:flex;min-height:0;flex-direction:column;flex:1}
+.six-stage{display:flex;min-height:0;flex:1;align-items:center;gap:8px;padding-block:14px}
+.six-stage button{font:300 45px/1 "Helvetica Neue",sans-serif;min-width:44px;height:65%}
+.six-port{height:100%;flex:1;min-width:0;display:flex;overflow:auto;overscroll-behavior:contain}
+.six-port img{max-height:100%;width:auto;height:auto;display:block;margin:auto;cursor:zoom-in}
+.six-port.big img{width:auto;height:auto;max-width:none;max-height:none;cursor:zoom-out;flex:none}
+.six-foot{border-top:var(--rule);padding:16px 0 max(22px,env(safe-area-inset-bottom));gap:12px}
+.six-foot strong{font:500 21px var(--book);letter-spacing:.035em}
+.six-foot small{color:#a7c6d9;margin-left:14px}
+.six-foot p{color:#e1edf7;margin-top:5px}
+.six-foot>div+div{display:flex;flex:none;gap:12px}
+.six-foot button{border:var(--rule);min-width:74px}
+.six-board{overflow:auto;padding:25px 4px 55px;display:grid;grid-template-columns:repeat(auto-fill,minmax(166px,1fr));gap:24px 14px}
+.six-board button{display:block;text-align:left;font-size:13px;line-height:1.5;padding:0}
+.six-board img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#102334;margin-bottom:7px}
+.six-board button[aria-current] img{outline:2px solid #89d7ff;outline-offset:3px}
+.six-board button:hover img{background:#1c3650}
+.six-board h3{grid-column:1/-1;font:500 20px var(--book);margin-top:12px}
+@media(max-width:1000px){
+ .six-links{gap:19px}.six-links a{font-size:12px}.six-word{padding-bottom:10%}.six h1{font-size:7.8vw}
+ .six-date{letter-spacing:.04em}.six-heading p{font-size:15px}.six-rail{gap:7px}.six-line small{margin-left:0}
+ .six-spread figcaption p{font-size:14px}
+}
+@media(max-width:740px){
+ .six-tools{font-size:12px;padding:6px 0}.six-tools-end{gap:16px}
+ .six-front{grid-template-columns:100%;gap:0;margin:17px 0 26px}
+ .six-word{width:100%;padding:0 0 21px;display:grid;grid-template-columns:1fr auto;align-items:end}
+ .six h1{display:flex;grid-column:1/-1;font-size:clamp(49px,14.4vw,88px);margin:.23em 0 .13em -.025em;letter-spacing:.06em}
+ .six h1>span+span{margin:0}.six h1 svg{margin-right:.06em}
+ .six-date{font-size:11px;letter-spacing:.09em}.six-credit{font-size:12px;letter-spacing:.04em;margin:0 0 2px!important}
+ .six-sub{font-size:clamp(18px,5.4vw,26px)}.six-key figcaption{font-size:11px}
+ .six-links a{padding:13px 0}.six-links i{font-size:12px;margin-right:5px}
+ .six-rail button{min-width:36px;padding-left:9px}
+ .six-chapter{padding:48px 0 54px}.six-heading{flex-direction:column;align-items:flex-start;gap:18px;margin:0 0 26px}
+ .six-heading p{width:auto;font-size:15px}.six-heading-name>span{font-size:52px}.six-heading small{margin-bottom:4px;font-size:10px}
+ .six-spread.is-pair{grid-template-columns:minmax(0,1fr);row-gap:42px}.six-spread+.six-spread{margin-top:42px}
+ .six-spread figcaption{padding-top:12px}.six-line h3{font-size:18px}.six-line small{font-size:11px;margin-left:auto}
+ .six-end img{width:min(78%,340px)}.six-end .six-colophon{font-size:11px}
+ .six-image span{display:none}
+ .six-board{grid-template-columns:repeat(2,minmax(0,1fr));gap:17px 10px}
+ .six-top{padding:4px 0}.six-top span{font-size:13px}.six-foot{display:grid;gap:9px;padding-top:12px;max-height:42dvh;overflow:auto}
+ .six-stage{display:grid;grid-template-columns:44px 1fr 44px;grid-template-rows:minmax(0,1fr) 37px;gap:4px;padding:8px 0 4px}
+ .six-port{grid-column:1/-1;grid-row:1;width:100%}
+ .six-stage button{font-size:30px;grid-row:2;line-height:30px;min-height:36px}.six-stage [data-next]{grid-column:3}
+ .six-foot strong{font-size:19px}.six-foot small{font-size:11px;margin-left:9px}.six-foot p{font-size:14px}
+ .six-foot button{font-size:13px;min-height:36px}
+}
+@media(prefers-reduced-motion:reduce){.six-image span{transition:none}}
+.six-board{grid-auto-rows:max-content;align-content:start;min-height:0;flex:1}
+.six-board button{height:auto;min-height:max-content;align-self:start}
+.six-board img{height:auto;aspect-ratio:4 / 3;display:block}
+.six-board h3{line-height:1.4}
+.six-image img{object-fit:contain}
+@media(max-width:740px){
+ .site:has(six-days) .back-top{display:none}
+ .six-foot{width:100%}
+}
