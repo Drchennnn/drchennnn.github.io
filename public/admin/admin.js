@@ -68,7 +68,7 @@ CMS.init({ config: {
       { label: '一句话介绍', name: 'description', widget: 'text', required: false, default: '' },
       { label: '隐藏作品（草稿）', name: 'draft', widget: 'boolean', default: false, hint: '只隐藏列表与详情；公开仓库源码和静态资源仍可读取。' },
       { label: '卡片封面', name: 'cover', widget: 'image', allow_multiple: false },
-      { label: '作品 HTML 地址', name: 'demo', widget: 'string', pattern: ['^/toys/[a-z0-9]+(?:-[a-z0-9]+)*/index\\.html$', '例如 /toys/pelican-ride/index.html'], hint: '先把独立 HTML 上传到仓库 public/toys/作品名/index.html，再填写 /toys/作品名/index.html。' },
+      { label: '作品 HTML 地址', name: 'demo', widget: 'string', pattern: ['^/toys/[a-z0-9]+(?:-[a-z0-9]+)*/index\\.html$', '例如 /toys/pelican-lunar-trike-2026-11-14/index.html'], hint: '先把独立 HTML 上传到仓库 public/toys/作品名/index.html，再填写 /toys/作品名/index.html。' },
       { label: '标签', name: 'tags', widget: 'list', required: false, default: [], max: 6, field: { label: '标签', name: 'tag', widget: 'string' } },
       { label: '制作小记', name: 'body', widget: 'markdown', required: false },
     ] },
